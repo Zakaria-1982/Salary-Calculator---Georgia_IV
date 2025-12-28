@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ხელფასის კალკულატორი (საქართველო) / Salary Calculator (Georgia)</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<header class="header">
+  <h1 id="titleKa">🧮 ხელფასის კალკულატორი - საქართველო</h1>
+  <h2 id="titleEn">Salary Calculator - Georgia</h2>
+  <p id="subtitle">გამოთვალე ხელფასი და გადასახადები საქართველოში</p>
+</header>
+
+<main class="container">
+
+  <!-- Calculator -->
+  <section class="calculator-card">
+
+    <div class="input-row">
+      <label id="langLabel">ენა / Language:</label>
+      <select id="language">
+        <option value="ka">ქართული</option>
+        <option value="en">English</option>
+      </select>
+    </div>
+
+    <div class="input-row">
+      <label id="pensionLabel">საპენსიო სქემაში მონაწილეობა:</label>
+      <select id="pensionEnabled">
+        <option value="yes" data-ka="კი" data-en="Yes">კი</option>
+        <option value="no" data-ka="არა" data-en="No">არა</option>
+      </select>
+    </div>
+
+    <div class="toggle">
+      <label>
+        <input type="radio" name="mode" value="gross" checked />
+        <span id="grossLabel">დარიცხული ხელფასიდან</span>
+      </label>
+      <label>
+        <input type="radio" name="mode" value="net" />
+        <span id="netLabel">ხელზე ასაღები ხელფასიდან</span>
+      </label>
+    </div>
+
+    <!-- Amount + Currency -->
+    <div class="input-row">
+      <label id="amountLabel">თანხა:</label>
+      <div class="amount-row">
+        <div class="input-group compact">
+          <input type="number" id="salaryInput" placeholder="შეიყვანე თანხა" />
+        </div>
+
+        <select id="currencySelect" class="currency-select" aria-label="Currency"></select>
+      </div>
+    </div>
+
+    <!-- Exchange rate -->
+    <div class="rate-card" id="rateCard">
+      <div class="rate-top">
+        <label class="rate-label" id="rateLabel">Exchange rate:</label>
+
+        <label class="auto-rate" id="autoRateWrap">
+          <input type="checkbox" id="autoRateEnabled" checked />
+          <span id="autoRateLabel">ავტომატური კურსი (NBG)</span>
+        </label>
+      </div>
+
+      <div class="rate-input-row">
+        <input type="text" id="exchangeRate" placeholder="1 USD = X GEL" readonly />
+      </div>
+
+      <p class="rate-hint" id="rateHint"></p>
+    </div>
+
+  </section>
+
+  <!-- Results -->
+  <section class="results">
+    <h2 id="resultTitle">შედეგი</h2>
+
+    <div class="result-row">
+      <span id="employeePensionLabel">დასაქმებულის საპენსიო შენატანი - 2%</span>
+      <strong id="employeePension">0 ლარი</strong>
+    </div>
+
+    <div class="result-row">
+      <span id="incomeTaxLabel">საშემოსავლო გადასახადი - 20%</span>
+      <strong id="incomeTax">0 ლარი</strong>
+    </div>
+
+    <div class="result-row total">
+      <span id="netSalaryLabel">ხელზე ასაღები ხელფასი</span>
+      <strong id="netSalary">0 ლარი</strong>
+    </div>
+
+    <div class="result-row">
+      <span id="grossSalaryLabel">დარიცხული ხელფასი</span>
+      <strong id="grossSalary">0 ლარი</strong>
+    </div>
+
+    <div class="result-row">
+      <span id="employerPensionLabel">დამსაქმებელის საპენსიო შენატანი - 2%</span>
+      <strong id="employerPension">0 ლარი</strong>
+    </div>
+
+    <div class="result-row">
+      <span id="totalCostLabel">ჯამური ხარჯი</span>
+      <strong id="totalCost">0 ლარი</strong>
+    </div>
+
+    <div class="separator">----------</div>
+
+    <div class="summary">
+      <div class="summary-row">
+        <span id="budgetTotalLabel">1) ბიუჯეტში გადასარიცხი ჯამური თანხა</span>
+        <span class="summary-amount" id="budgetTotal">0 ლარი</span>
+      </div>
+
+      <div class="summary-sub" id="budgetCodeText">
+        <span class="treasury-label" id="treasuryLabel">სახაზინო კოდი:</span>
+        <span class="treasury-code" id="treasuryCode">101001000</span>
+        <button class="copy-btn" id="copyTreasuryBtn" type="button" title="Copy">📋</button>
+      </div>
+
+      <div class="summary-row">
+        <span id="pensionFundTotalLabel">2) საპენსიო ფონდში გადასარიცხი ჯამური თანხა</span>
+        <span class="summary-amount" id="pensionFundTotal">0 ლარი</span>
+      </div>
+
+      <div class="summary-sub">
+        <a id="pensionBankLink" href="https://www.pensions.ge/ka/for-participants/bank-accounts" target="_blank" rel="noopener">
+          საპენსიო ფონდის საბანკო ანგარიშები
+        </a>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- Premium Funnel -->
+  <section class="premium-section">
+    <h2 id="premiumTitle">უფასო vs Premium ფუნქციები</h2>
+
+    <div class="feature free"><span id="f1">🧮 Gross ↔ Net გამოთვლა</span><span id="f1b">✅ უფასო</span></div>
+    <div class="feature free"><span id="f2">💰 საპენსიო ჩართვა / გამორთვა</span><span id="f2b">✅ უფასო</span></div>
+
+    <div class="feature premium"><span id="p1">🗂 ისტორია (Multiple months)</span><button class="unlock-btn" title="ხელმისაწვდომია მხოლოდ აპში">🔒 გახსნა</button></div>
+    <div class="feature premium"><span id="p2">📄 PDF / Excel Export</span><button class="unlock-btn" title="ხელმისაწვდომია მხოლოდ აპში">🔒 გახსნა</button></div>
+    <div class="feature premium"><span id="p3">🔔 Push Notifications / Reminders</span><button class="unlock-btn" title="ხელმისაწვდომია მხოლოდ აპში">🔒 გახსნა</button></div>
+
+    <div style="text-align:center; margin-top:16px;">
+      <button class="cta-btn" id="ctaBtn">📲 გადმოწერეთ აპი</button>
+    </div>
+  </section>
+
+  <!-- Feedback -->
+  <section class="feedback-section">
+    <h2 id="feedbackTitle">Feedback</h2>
+    <p id="feedbackText">დაგვიტოვეთ შენიშვნა/რჩევა — დაგვეხმარება პროდუქტის გაუმჯობესებაში.</p>
+    <a class="feedback-btn" id="feedbackBtn" href="https://form.jotform.com/253591734954064" target="_blank" rel="noopener">
+      ✍️ Feedback
+    </a>
+  </section>
+
+  <!-- Disclaimer -->
+  <section class="explanation">
+    <p id="disclaimer">გამოთვლები საინფორმაციო ხასიათისაა. გადაამოწმეთ ოფიციალური წყაროებით.</p>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <p id="footerText">© 2025 ხელფასის კალკულატორი • უფასო ვერსია</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
